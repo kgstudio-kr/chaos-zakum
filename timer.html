@@ -499,7 +499,7 @@ footer {
 #guestSoundDialog button {padding:3px 5px;font-size:11px;line-height:16px;}
 #guestSoundDialog .guest-preview {background:#6552c7;}
 #guestSoundDialog .guest-close {background:transparent;color:#b6bdc9;}
-button.guest-job {font:inherit;font-size:11px;cursor:pointer;}
+button.guest-job {font:inherit;font-size:11px;cursor:pointer;pointer-events:auto;}
 
 </style>
 </head>
@@ -1016,7 +1016,7 @@ function renderParties() {
 
                     <div class="member-top">
 
-                        <${member.job === "손님" ? 'button type="button" class="job guest-job" onclick="event.stopPropagation(); openSoundGuest(this)" title="손님 음성 설정" aria-label="손님 음성 설정"' : 'span class="job"'}
+                        <${member.job === "손님" ? 'button type="button" class="job guest-job" title="손님 음성 설정" aria-label="손님 음성 설정"' : 'span class="job"'}
                             style="
                             color:${colors[0]};
                             background:${colors[1]};
@@ -1542,6 +1542,13 @@ function openSoundGuest(anchor) {
 }
 document.getElementById("guestClose").addEventListener("click",closeGuestSound);
 function closeGuestSound(){document.getElementById('guestSoundDialog').hidden=true;}
+document.addEventListener('click', e => {
+    const anchor = e.target.closest('.member-top .guest-job');
+    if (!anchor || document.body.classList.contains('ht-wait')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openSoundGuest(anchor);
+}, true);
 document.addEventListener('pointerdown', e => {
     const d = document.getElementById('guestSoundDialog');
     if (!d.hidden && !d.contains(e.target) && !e.target.closest('.guest-job')) closeGuestSound();
